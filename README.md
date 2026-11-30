@@ -31,11 +31,18 @@ This optimization engine takes 120 different scenarios of core (18-29) and float
 
 - No scenarios were identified within the $380,000 weekly nurse budget limit to hit Health NZ’s 95% target. The best result was 88.9%.
 
-### Running the Analysis
-1. Ensure you have the required packages: `pandas`, `numpy`, `matplotlib`
-2. Open `optimization_engine.ipynb`
-3. Run all cells in order
-4. Outputs will be saved to the `images/` folder
+### Setup
+1. Clone the repository:
+   `git clone https://github.com/micode-maker/ed-nurse-staffing-optimization.git`
+2. Install dependencies:
+   `pip install -r requirements.txt`
+3. Launch Jupyter and open `optimization_engine.ipynb`:
+   `jupyter notebook`
+4. Run all cells in order (Kernel → Restart & Run All). Charts are saved to the `images/` folder.
+
+### Data
+- [`data/ed_staffing_data.csv`](data/ed_staffing_data.csv): 120 synthetic weekly rosters (core nurses, float nurses, budget remaining, 6-hour rate)
+- [`data/data_generation_prompt.txt`](data/data_generation_prompt.txt): the exact LLM prompt used to generate the data, including pay-rate assumptions and calibration to the 74.4% national result
 
 ### Next Steps
 Part 2 will add a constraint-aware decision agent that selects among these
