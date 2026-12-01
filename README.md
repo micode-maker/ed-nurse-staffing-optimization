@@ -8,7 +8,7 @@ Health New Zealand | Te Whatu Ora have a target of 95% of ED patients to leave t
 
 ## Status
 ✅ Complete - Part 1: Optimization Engine (Unit 11)
-🚧 In progress — Part 2: Decision Agent
+✅ Complete - Part 2: Constraint-Aware Decision Agent (Unit 13)
 
 ## Technologies
 - Python
@@ -42,8 +42,60 @@ This optimization engine takes 120 different scenarios of core (18-29) and float
 
 ### Data
 - [`data/ed_staffing_data.csv`](data/ed_staffing_data.csv): 120 synthetic weekly rosters (core nurses, float nurses, budget remaining, 6-hour rate)
-- [`data/data_generation_prompt.txt`](data/data_generation_prompt.txt): the exact LLM prompt used to generate the data, including pay-rate assumptions and calibration to the 74.4% national result
+- [`data/data_generation_prompt.txt`](data/data_generation_prompt.txt): the exact LLM prompt used to generate the data
+
+## Part 2: Constraint-Aware Decision Agent (Complete ✓)
+
+### What It Does
+The decision agent takes the Pareto frontier from Phase 1 and applies:
+1. Business constraints to filter for feasible solutions
+2. Heuristic decision logic based on current business context
+3. Transparent explanations of recommendations
+
+### Key Findings
+- Applied 4 business constraints (budget, safe staffing, float availability, MECA hours)
+- 21 of 40 Pareto optimal rosters were feasible
+- Agent recommended a different roster in each of 4 scenarios (Winter Surge, Agency Overspend, Normal Operations, Deficit Recovery Hold)
+- Final recommendation: roster 26 core and 1 float nurse per shift, this lifts the 6-hour rate to 81.3% (vs 74.4% nationally) while spending $277,369 of the $380,000 weekly budget. See [FINAL_RECOMMENDATION.txt](FINAL_RECOMMENDATION.txt)
+
+### Agent Features
+- **Input**: Business scenario (priority, urgency, budget pressure)
+- **Output**: Specific roster recommendation with rationale
+- **Explainability**: Plain-language executive brief and what-if analysis
+- **Testability**: Demonstrated across multiple realistic scenarios
+
+### Running the Agent
+1. Complete Phase 1 first (optimization engine)
+2. Run all Phase 2 cells in `optimization_engine.ipynb`
+3. Customize scenarios in Part 2.4 to test different business conditions
+4. Review final recommendation in Part 2.6
+
+### Technologies Used
+- Python (pandas, numpy, matplotlib)
+- Jupyter Notebook
+- Heuristic/rule-based AI
+- Multi-objective optimization
+
+### Project Structure
+```
+ed-nurse-staffing-optimization/
+├── optimization_engine.ipynb
+├── FINAL_RECOMMENDATION.txt
+├── README.md
+├── requirements.txt
+├── data/
+│   ├── ed_staffing_data.csv
+│   └── data_generation_prompt.txt
+└── images/
+    ├── data_exploration.png
+    ├── pareto_frontier_analysis.png
+    ├── feasible_region.png
+    ├── scenario_recommendations.png
+    ├── agent_decision_process.png
+    └── final_recommendation_summary.png
+```
 
 ### Next Steps
-Part 2 will add a constraint-aware decision agent that selects among these
-Pareto optimal solutions based on business constraints and priorities.
+- Record executive presentation video (Unit 14)
+- Discuss limitations and improvements
+- Present complete system as portfolio piece
